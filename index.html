@@ -26,6 +26,10 @@ body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-
 img{max-width:100%;display:block}
 button,input,select{font-family:inherit}
 a{color:inherit}
+button,a,input,select,summary{outline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9db8ff}
+.skip-link{position:fixed;top:10px;left:10px;z-index:1200;background:var(--ink);color:var(--bg);padding:12px 16px;font-weight:900;text-decoration:none;transform:translateY(-160%);transition:.2s}
+.skip-link:focus{transform:translateY(0)}
 .wrap{max-width:1320px;margin:0 auto;padding:0 30px}
 .micro{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:900}
 .num{color:var(--blue)}
@@ -121,6 +125,9 @@ section{position:relative}
 .price{font-weight:900;font-size:20px;white-space:nowrap}
 .swatches{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
 .sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.sw-sunfade{background:linear-gradient(180deg,#a9c3d6 20%,#41708f 80%)}
+.sw-washed{background:#3a322e;box-shadow:0 0 0 2px var(--blue)}
+.sw-sand{background:#c8ae79;box-shadow:0 0 0 2px var(--blue)}
 .swlabel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:900;margin-left:6px}
 .color-picker,.logo-choice{margin-top:16px}
 .color-title,.logo-choice label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:900;margin-bottom:10px}
@@ -147,6 +154,9 @@ details p{color:var(--mut);font-size:14px;margin-top:12px}
 .mani p.big{font-weight:700;font-size:clamp(26px,4vw,52px);line-height:1.18;letter-spacing:-.02em;margin-top:30px;max-width:1040px;position:relative}
 .hl{color:var(--blue)}
 .dropgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:50px;align-items:center}
+.drop-title{font-weight:900;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(44px,6vw,80px);line-height:.92;margin:18px 0 0}
+.drop-copy{color:var(--mut);margin:22px 0 0;max-width:420px;font-size:15px}
+.live-copy{letter-spacing:.2em}
 .live{display:inline-flex;align-items:center;gap:12px;margin-top:36px;border:1px solid var(--line);padding:16px 24px}
 .dot{width:9px;height:9px;border-radius:50%;background:#43d17c;animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(67,209,124,0)}}
@@ -159,6 +169,7 @@ details p{color:var(--mut);font-size:14px;margin-top:12px}
 .size-table table{width:100%;border-collapse:collapse;min-width:560px}
 .size-table th{padding:16px 12px;text-align:left;color:var(--dim);font-size:11px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .size-table td{padding:16px 12px;border-bottom:1px solid var(--line)}
+.size-guide-section{border-top:1px solid var(--line)}
 
 /* cart */
 .cart-drawer{position:fixed;top:0;right:0;width:min(420px,92vw);height:100vh;background:#111;z-index:400;border-left:1px solid var(--line);transform:translateX(105%);transition:.45s;display:flex;flex-direction:column}
@@ -176,13 +187,39 @@ details p{color:var(--mut);font-size:14px;margin-top:12px}
 .qty button{width:24px;height:24px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .cart-foot{padding:24px;border-top:1px solid var(--line)}
 .cart-total{display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin-bottom:18px}
+.cart-disclosure{color:var(--mut);font-size:12px;line-height:1.5;margin:-8px 0 18px}
 .checkout-btn{width:100%;display:flex;justify-content:center;padding:15px;background:var(--blue);text-decoration:none;font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+
+/* legal, privacy and trust */
+.legal{border-top:1px solid var(--line)}
+.legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:42px}
+.policy-card{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:26px;scroll-margin-top:96px}
+.policy-card h3{font-size:22px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:14px}
+.policy-card h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:20px 0 8px;color:var(--blue2)}
+.policy-card p,.policy-card li{color:var(--mut);font-size:14px;line-height:1.7}
+.policy-card ul{padding-left:20px;display:grid;gap:8px}
+.policy-card a{color:var(--blue2)}
+.policy-wide{grid-column:1/-1}
+.trust-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;list-style:none!important;padding:0!important}
+.trust-list li{position:relative;padding-left:22px}
+.trust-list li::before{content:"✓";position:absolute;left:0;color:#78e6a0;font-weight:900}
+.policy-updated{font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)!important;margin-bottom:18px}
+.legal-note{border-left:3px solid var(--blue);padding-left:14px;margin-top:16px}
+.cookie-banner{position:fixed;left:18px;right:18px;bottom:18px;z-index:850;max-width:760px;margin:auto;background:#151515;border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 60px rgba(0,0,0,.55);padding:20px;display:none;align-items:center;justify-content:space-between;gap:20px}
+.cookie-banner.show{display:flex}
+.cookie-copy{color:var(--mut);font-size:13px;line-height:1.55}
+.cookie-copy strong{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.cookie-actions{display:flex;gap:10px;flex:0 0 auto}
+.cookie-actions button,.cookie-actions a{border:1px solid var(--blue);background:transparent;color:var(--ink);padding:10px 12px;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.cookie-actions button{background:var(--blue)}
 footer{border-top:1px solid var(--line)}
 .foot{padding:44px 30px 60px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
 .foot .social{display:flex;gap:26px}
 .foot .social a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);text-decoration:none;font-weight:900}
+.foot .legal-links{display:flex;gap:10px 20px;flex-wrap:wrap;width:100%}
+.foot .legal-links a{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:900}
 .copy{color:#57534b;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;width:100%}
-@media(max-width:720px){.sect{padding:90px 22px 76px}.wrap{padding:0 22px}.ph{min-height:360px}.ph img.main{padding:22px}}
+@media(max-width:720px){.sect{padding:90px 22px 76px}.wrap{padding:0 22px}.ph{min-height:360px}.ph img.main{padding:22px}.legal-grid{grid-template-columns:1fr}.policy-wide{grid-column:auto}.trust-list{grid-template-columns:1fr}.cookie-banner{align-items:stretch;flex-direction:column}.cookie-actions{width:100%}.cookie-actions>*{flex:1;text-align:center}}
 
 /* three hoodie size guide layout */
 .size-guides{
@@ -413,6 +450,7 @@ body.cart-open{overflow:hidden}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <div id="intro" aria-hidden="true">
   <div class="roll"><span id="rollWord">mood</span></div>
   <div class="intro-label">mood.</div>
@@ -422,7 +460,7 @@ body.cart-open{overflow:hidden}
 
 <header id="hdr">
   <div class="wrap">
-    <nav>
+    <nav aria-label="Primary navigation">
       <a href="#top" class="brand"><span class="brand-word">mood.</span><span class="kj" id="navKj">気分</span></a>
       <div class="navlinks">
         <a href="#collection">Collection</a>
@@ -437,10 +475,11 @@ body.cart-open{overflow:hidden}
   </div>
 </header>
 
+<main id="main-content">
 <section class="hero" id="top">
   <div class="hero-l">
     <div class="kicker"><span class="micro num">001 — Drop 01</span><span class="rule"></span></div>
-    <h1 class="hero-word" aria-label="mood"><span class="letter">m</span><span class="letter">o</span><span class="letter">o</span><span class="letter">d</span><span class="letter dotchar">.</span></h1>
+    <h1 class="hero-word"><span class="letter">m</span><span class="letter">o</span><span class="letter">o</span><span class="letter">d</span><span class="letter dotchar">.</span></h1>
     <p class="tag">Clothing for every mood. Made by teens, for teens.</p>
   </div>
   <div class="hero-r" id="kanjiPanel"><span class="micro fig">Fig.01 — 気分 = mood</span><div class="kanji-big" id="kanjiBig"><span>気</span><span>分</span></div></div>
@@ -487,7 +526,7 @@ body.cart-open{overflow:hidden}
       <article class="card product-card" data-product="Snooze">
         <div class="ph"><span class="figchip">Fig.03</span><span class="stock">In stock</span><img class="main" data-flip src="assets/snooze-front.png" data-front="assets/snooze-front.png" data-jaw-front="assets/snooze-front.png" data-mood-front="assets/snooze-mood-front.png" data-back="assets/snooze-back.png" alt="Snooze Hoodie"><button class="rotate-key" type="button" aria-label="Spin Snooze hoodie"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8"/></svg></button></div>
         <div class="prow"><div><div class="pname">Snooze Hoodie</div><div class="psub">Sunfade oversized · front logo choice</div></div><div class="price">$74.99</div></div>
-        <div class="swatches"><span class="sw" style="background:linear-gradient(180deg,#a9c3d6 20%,#41708f 80%)"></span><span class="swlabel">Sunfade Blue · S–2XL</span></div>
+        <div class="swatches"><span class="sw sw-sunfade"></span><span class="swlabel">Sunfade Blue · S–2XL</span></div>
         <div class="logo-choice"><label for="snoozeLogo">Front Logo</label><select class="logo-select" id="snoozeLogo" data-logo-select><option value="Jaw" selected>Jaw</option><option value="Mood">Mood</option></select></div>
         <div class="size-choice">
           <label>Size</label>
@@ -507,7 +546,7 @@ body.cart-open{overflow:hidden}
       <article class="card product-card" data-product="Locked In">
         <div class="ph"><span class="figchip">Fig.04</span><span class="stock">In stock</span><img class="main" data-flip src="assets/lockedin-front.png" data-front="assets/lockedin-front.png" data-jaw-front="assets/lockedin-front.png" data-mood-front="assets/lockedin-mood-front.png" data-back="assets/lockedin-back.png" alt="Locked In Hoodie"><button class="rotate-key" type="button" aria-label="Spin Locked In hoodie"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8"/></svg></button></div>
         <div class="prow"><div><div class="pname">Locked In Hoodie</div><div class="psub">Washed heavyweight · front logo choice</div></div><div class="price">$74.99</div></div>
-        <div class="swatches"><span class="sw" style="background:#3a322e;box-shadow:0 0 0 2px var(--blue)"></span><span class="swlabel">Washed Black · S–2XL</span></div>
+        <div class="swatches"><span class="sw sw-washed"></span><span class="swlabel">Washed Black · S–2XL</span></div>
         <div class="logo-choice"><label for="lockedLogo">Front Logo</label><select class="logo-select" id="lockedLogo" data-logo-select><option value="Jaw" selected>Jaw</option><option value="Mood">Mood</option></select></div>
         <div class="size-choice">
           <label>Size</label>
@@ -553,7 +592,7 @@ body.cart-open{overflow:hidden}
         </div>
 
         <div class="swatches">
-          <span class="sw" style="background:#c8ae79;box-shadow:0 0 0 2px var(--blue)"></span>
+          <span class="sw sw-sand"></span>
           <span class="swlabel">Sand · S–2XL</span>
         </div>
 
@@ -598,11 +637,11 @@ body.cart-open{overflow:hidden}
 
 <section id="about" class="mani"><div class="wm">気分</div><div class="wrap sect" data-reveal><span class="micro num">003 — Manifesto</span><p class="big">Mood is more than what you wear—it’s how you show up. Founded by two 14-year-old friends, we created Mood to make clothing that reflects how you actually feel: Outgoing, Lazy, or Locked-In. Every hoodie represents a different mindset, giving you something to wear for whatever version of yourself shows up that day. No boardroom. No corporate playbook. Just two friends creating the clothes we wanted to wear ourselves. Your day. Your energy. Your mood. <span class="hl">Wear it.</span></p></div></section>
 
-<section id="drop"><div class="wrap sect" data-reveal><div class="dropgrid"><div><span class="micro num">004 — First Drop</span><h2 style="font-weight:900;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(44px,6vw,80px);line-height:.92;margin:18px 0 0">Drop 01</h2><p style="color:var(--mut);margin:22px 0 0;max-width:420px;font-size:15px">Our debut pieces — designed by us, photographed by us, worn by us first. The shop is open.</p><div class="live"><span class="dot"></span><span class="micro" style="letter-spacing:.2em">Live now — shop open</span></div></div><div class="photo-frame"><img id="dropRotator" src="assets/og-front.png" alt="Mood hoodie rotating product image"></div></div></div></section>
+<section id="drop"><div class="wrap sect" data-reveal><div class="dropgrid"><div><span class="micro num">004 — First Drop</span><h2 class="drop-title">Drop 01</h2><p class="drop-copy">Our debut pieces — designed by us, photographed by us, worn by us first. The shop is open.</p><div class="live"><span class="dot"></span><span class="micro live-copy">Live now — shop open</span></div></div><div class="photo-frame"><img id="dropRotator" src="assets/og-front.png" alt="Mood hoodie rotating product image"></div></div></div></section>
 
 
 
-<section id="size-guide" style="border-top:1px solid var(--line)">
+<section id="size-guide" class="size-guide-section">
   <div class="wrap sect" data-reveal>
     <div class="shead">
       <div><span class="micro num">005 — Size Guide</span><h2>Size Guide</h2></div>
@@ -615,12 +654,14 @@ body.cart-open{overflow:hidden}
         <p class="size-note">Oversized fit shared by the Snooze, Locked-In, and Outgoing hoodies.</p>
         <div class="size-table">
           <table>
-            <tr><th>Size</th><th>Length</th><th>Shoulder</th><th>Chest</th><th>Sleeve Length</th></tr>
+            <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Shoulder</th><th scope="col">Chest</th><th scope="col">Sleeve Length</th></tr></thead>
+            <tbody>
             <tr><td>S</td><td>27.56</td><td>22.44</td><td>26.38</td><td>24.02</td></tr>
             <tr><td>M</td><td>28.35</td><td>23.03</td><td>27.17</td><td>24.41</td></tr>
             <tr><td>L</td><td>29.13</td><td>23.62</td><td>27.95</td><td>24.80</td></tr>
             <tr><td>XL</td><td>29.92</td><td>24.21</td><td>28.74</td><td>25.20</td></tr>
             <tr><td>2XL</td><td>30.71</td><td>24.80</td><td>29.53</td><td>25.59</td></tr>
+            </tbody>
           </table>
         </div>
       </article>
@@ -630,12 +671,14 @@ body.cart-open{overflow:hidden}
         <p class="size-note">Distressed panel fit.</p>
         <div class="size-table">
           <table>
-            <tr><th>Size</th><th>Length</th><th>Shoulder</th><th>Chest</th><th>Sleeve Length</th></tr>
+            <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Shoulder</th><th scope="col">Chest</th><th scope="col">Sleeve Length</th></tr></thead>
+            <tbody>
             <tr><td>S</td><td>25.59</td><td>25.59</td><td>25.98</td><td>22.64</td></tr>
             <tr><td>M</td><td>26.38</td><td>26.38</td><td>26.77</td><td>23.03</td></tr>
             <tr><td>L</td><td>27.17</td><td>27.17</td><td>27.56</td><td>23.43</td></tr>
             <tr><td>XL</td><td>27.95</td><td>27.95</td><td>28.35</td><td>23.82</td></tr>
             <tr><td>2XL</td><td>28.74</td><td>28.74</td><td>29.13</td><td>24.21</td></tr>
+            </tbody>
           </table>
         </div>
       </article>
@@ -652,11 +695,101 @@ body.cart-open{overflow:hidden}
 </section>
 
 
+<section id="legal" class="legal">
+  <div class="wrap sect" data-reveal>
+    <div class="shead">
+      <div><span class="micro num">006 — Legal + Trust</span><h2>Clear by<br>design</h2></div>
+      <p>Plain-language policies, honest pricing, privacy choices, and accessible shopping. Nothing important is hidden behind checkout.</p>
+    </div>
+    <div class="legal-grid">
+      <article class="policy-card" id="privacy">
+        <h3>Privacy Policy</h3>
+        <p class="policy-updated">Effective November 21, 2026</p>
+        <p>Mood (“Mood,” “we,” “us”) operates wearmood.co. This static storefront keeps your cart and privacy preference in your browser. We do not run advertising or analytics SDKs on this page.</p>
+        <h4>Information involved</h4>
+        <ul>
+          <li><strong>On this page:</strong> product choices, cart contents, and the cookie-notice choice are stored locally on your device and are not sent to Mood.</li>
+          <li><strong>At checkout:</strong> Shopify processes contact, shipping, billing, payment, device, and transaction information needed to complete and protect your order.</li>
+          <li><strong>Fulfillment:</strong> order and delivery details may be provided to our print-on-demand and shipping providers, including Tapstitch/ODMPOD and carriers.</li>
+        </ul>
+        <h4>How information is used</h4>
+        <p>To process payment, produce and deliver orders, provide support, prevent fraud, meet legal obligations, and—only where permitted and properly offered—send marketing. We do not sell personal information for money.</p>
+        <h4>Your choices and rights</h4>
+        <p>Depending on where you live, you may request access, correction, deletion, or an advertising opt-out. Email <a href="mailto:omanthripragada@gmail.com?subject=Mood%20privacy%20request">omanthripragada@gmail.com</a>. We may need to verify the request and may retain records required for orders, fraud prevention, taxes, or law. You can also use Shopify’s <a href="https://wearmoodclothing.myshopify.com/pages/data-sharing-opt-out">data-sharing opt-out</a> and review our <a href="https://wearmoodclothing.myshopify.com/policies/privacy-policy">Shopify privacy notice</a>.</p>
+        <h4>Children</h4>
+        <p>The store is not directed to children under 13, and we do not knowingly collect their personal information. A parent or guardian can use the contact above to request deletion.</p>
+      </article>
+
+      <article class="policy-card" id="terms">
+        <h3>Terms of Service</h3>
+        <p class="policy-updated">Effective November 21, 2026</p>
+        <ul>
+          <li>By using this site or placing an order, you agree to these terms and the policies linked here. If you are under the age of legal majority, use the store only with a parent or guardian.</li>
+          <li>Product photos are intended to be accurate, but screens, garment washes, and print-on-demand production can cause reasonable color or placement differences.</li>
+          <li>An order is an offer to purchase. Acceptance occurs when the order is confirmed for production. We may cancel and refund orders affected by fraud, pricing error, or product unavailability.</li>
+          <li>You may not misuse the site, interfere with checkout, or violate intellectual-property or other laws.</li>
+          <li>Mood branding, original designs, copy, and photography are owned by or licensed to Mood. No license is granted except personal use of purchased products.</li>
+          <li>To the fullest extent allowed by law, the site is provided “as available.” Mood is not liable for indirect or consequential losses. Nothing here limits rights or remedies that cannot legally be waived.</li>
+        </ul>
+        <p class="legal-note">Shopify securely handles payment. Mood does not receive or store your full payment-card number on this static site.</p>
+      </article>
+
+      <article class="policy-card" id="refunds">
+        <h3>Refund + Return Policy</h3>
+        <p class="policy-updated">Effective November 21, 2026</p>
+        <p>Each hoodie is produced on demand. Except where law requires otherwise, correctly produced items are final sale and are not eligible for return because of preference, an incorrect size selection, or a customer-entered address error.</p>
+        <h4>We will make production problems right</h4>
+        <p>If your item arrives damaged, misprinted, defective, or different from what you ordered, contact <a href="mailto:omanthripragada@gmail.com?subject=Mood%20order%20issue">omanthripragada@gmail.com</a> within 7 days of delivery. Include the order number, a description, and clear photos. After review, we may offer a replacement or refund to the original payment method.</p>
+        <h4>Cancellations and authorized returns</h4>
+        <p>Ask to cancel immediately. Once production begins, cancellation may not be possible. Do not mail an item to the manufacturer or any address until Mood provides written return instructions; unauthorized returns may be refused.</p>
+      </article>
+
+      <article class="policy-card" id="cookies">
+        <h3>Cookie + Data Notice</h3>
+        <p class="policy-updated">Effective November 21, 2026</p>
+        <p>Wearmood.co does not load advertising trackers or analytics SDKs. It uses browser storage only for your temporary cart and to remember that you dismissed the cookie notice. Google Fonts may receive ordinary network data such as an IP address when fonts load.</p>
+        <p>When you choose Checkout, you leave this static page for Shopify. Shopify may use cookies and similar technologies for checkout security, functionality, analytics, and permitted marketing under its own notice and consent tools. You can clear this site’s stored preferences in your browser at any time.</p>
+      </article>
+
+      <article class="policy-card" id="accessibility">
+        <h3>Accessibility</h3>
+        <p>We aim to make the store usable with a keyboard, screen reader, zoom, and reduced-motion settings. Product images include alternative text, controls have visible focus, forms and selectors have accessible names, and important information is not communicated by color alone.</p>
+        <p>If anything blocks your access, email <a href="mailto:omanthripragada@gmail.com?subject=Mood%20accessibility%20help">omanthripragada@gmail.com</a> with the page, device, and issue. We will work to provide the information or service through an accessible alternative and fix the barrier where practical.</p>
+      </article>
+
+      <article class="policy-card" id="contact">
+        <h3>Business + Contact</h3>
+        <p><strong>Mood</strong><br>Online apparel store serving customers through wearmood.co<br>United States</p>
+        <p>Email: <a href="mailto:omanthripragada@gmail.com">omanthripragada@gmail.com</a><br>Checkout and payments: Shopify<br>Print-on-demand fulfillment: Tapstitch / ODMPOD</p>
+        <p class="legal-note">Promotional email, if used, must identify Mood, include a valid postal address and working unsubscribe link, and honor opt-out requests. This static page does not enroll visitors in marketing.</p>
+      </article>
+
+      <article class="policy-card policy-wide" id="trust">
+        <h3>20-point trust standard</h3>
+        <p class="policy-updated">The safeguards applied from the referenced video</p>
+        <ul class="trust-list">
+          <li>Plain-language privacy policy</li><li>Terms of service</li><li>Refund and return policy</li><li>Cookie and local-storage notice</li>
+          <li>Equal, non-manipulative notice controls</li><li>No pre-checked marketing consent</li><li>Only order-essential data requested</li><li>Third parties identified: Google Fonts, Shopify, Tapstitch</li>
+          <li>No dark-pattern countdowns or forced choices</li><li>Shipping and tax disclosed before payment</li><li>No fabricated reviews</li><li>No unsupported performance or health claims</li>
+          <li>Descriptive image alt text</li><li>Readable text contrast</li><li>Keyboard access and visible focus</li><li>Business and support details</li>
+          <li>No knowing collection from children under 13</li><li>Unsubscribe required in promotional email</li><li>Original or properly licensed brand assets only</li><li>Direct privacy and deletion request channel</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
 <div class="ticker top"><div class="tk rev ghost"><div><span>mood</span><span>気分</span><span>mood</span><span>気分</span><span>mood</span><span>気分</span></div><div><span>mood</span><span>気分</span><span>mood</span><span>気分</span><span>mood</span><span>気分</span></div></div></div>
 
-<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true"><div class="cart-head"><h3 id="cartTitle">Your Cart</h3><button class="cart-close" id="cartClose" type="button" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems" aria-live="polite"><p class="cart-empty">Your cart is empty.</p></div><div class="cart-foot"><div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div><a class="checkout-btn" id="checkoutBtn" href="#">Checkout</a></div></aside>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" inert><div class="cart-head"><h3 id="cartTitle">Your Cart</h3><button class="cart-close" id="cartClose" type="button" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems" aria-live="polite"><p class="cart-empty">Your cart is empty.</p></div><div class="cart-foot"><div class="cart-total"><span>Items subtotal</span><span id="cartTotal">$0.00</span></div><p class="cart-disclosure">Shipping, applicable tax, and any legally required duties are calculated and clearly shown by Shopify before payment. You can review the final total before placing an order.</p><a class="checkout-btn" id="checkoutBtn" href="#">Review secure checkout</a></div></aside>
 
-<footer><div class="wrap foot"><a href="#top" class="brand"><span class="brand-word">mood.</span><span class="kj">気分</span></a><div class="social"><a href="#">Instagram</a><a href="#">TikTok</a></div><p class="copy">© <span id="yr"></span> mood — made by teens, for teens</p></div></footer>
+<footer><div class="wrap foot"><a href="#top" class="brand"><span class="brand-word">mood.</span><span class="kj">気分</span></a><div class="social"><a href="https://www.instagram.com/" rel="noopener noreferrer">Instagram</a><a href="#" aria-label="Mood on TikTok (link coming soon)">TikTok</a></div><nav class="legal-links" aria-label="Store policies"><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#refunds">Refunds</a><a href="#cookies">Cookies</a><a href="#accessibility">Accessibility</a><a href="#contact">Contact</a><a href="mailto:omanthripragada@gmail.com?subject=Mood%20data%20deletion%20request">Delete my data</a></nav><p class="copy">© <span id="yr"></span> mood — made by teens, for teens</p></div></footer>
+
+<section class="cookie-banner" id="cookieBanner" aria-label="Privacy notice" aria-live="polite">
+  <p class="cookie-copy"><strong>Necessary storage only</strong>This page stores your cart and this notice choice on your device. No advertising or analytics trackers run here. Shopify applies its own choices when you continue to checkout.</p>
+  <div class="cookie-actions"><a href="#cookies" id="cookieLearn">Learn more</a><button type="button" id="cookieOkay">Okay</button></div>
+</section>
 
 <script>
 (function(){
@@ -704,6 +837,8 @@ body.cart-open{overflow:hidden}
     // size customization
     card.querySelectorAll('[data-size-select]').forEach(function(sel){
       var add=card.querySelector('.add-cart');
+      var productName=card.querySelector('.pname');
+      sel.setAttribute('aria-label','Size for '+(productName?productName.textContent:'product'));
       function updateSize(){
         if(add) add.dataset.size=sel.value;
       }
@@ -730,14 +865,21 @@ body.cart-open{overflow:hidden}
   }
   function checkoutUrl(){return 'https://'+SHOPIFY_STORE+'/cart/'+cart.map(function(item){return item.variantId+':'+item.qty}).join(',')}
   function money(n){return '$'+n.toFixed(2)}
-  function openCart(){cartDrawer.classList.add('open');cartDrawer.setAttribute('aria-hidden','false');cartOverlay.classList.add('open');document.body.classList.add('cart-open');cartClose.focus()}
-  function closeCart(){cartDrawer.classList.remove('open');cartDrawer.setAttribute('aria-hidden','true');cartOverlay.classList.remove('open');document.body.classList.remove('cart-open');cartLink.focus()}
-  function updateCart(){var count=cart.reduce((s,i)=>s+i.qty,0),total=cart.reduce((s,i)=>s+i.qty*i.price,0);cartCount.textContent=count;cartCount.classList.toggle('on',count>0);cartTotal.textContent=money(total);checkoutBtn.href=count?checkoutUrl():'#';checkoutBtn.setAttribute('aria-disabled',count?'false':'true');if(!count){cartItems.innerHTML='<p class="cart-empty">Your cart is empty.</p>';return}cartItems.innerHTML=cart.map((item,idx)=>'<div class="cart-item"><img src="'+item.img+'" alt=""><div><div class="ci-name">'+item.name+'</div><div class="ci-price">'+money(item.price)+'</div></div><div class="qty"><button type="button" data-dec="'+idx+'">−</button><span>'+item.qty+'</span><button type="button" data-inc="'+idx+'">+</button></div></div>').join('')}
+  function openCart(){cartDrawer.removeAttribute('inert');cartDrawer.classList.add('open');cartOverlay.classList.add('open');document.body.classList.add('cart-open');cartClose.focus()}
+  function closeCart(){cartDrawer.classList.remove('open');cartDrawer.setAttribute('inert','');cartOverlay.classList.remove('open');document.body.classList.remove('cart-open');cartLink.focus()}
+  function updateCart(){var count=cart.reduce((s,i)=>s+i.qty,0),total=cart.reduce((s,i)=>s+i.qty*i.price,0);cartCount.textContent=count;cartCount.classList.toggle('on',count>0);cartTotal.textContent=money(total);checkoutBtn.href=count?checkoutUrl():'#';checkoutBtn.setAttribute('aria-disabled',count?'false':'true');if(!count){cartItems.innerHTML='<p class="cart-empty">Your cart is empty.</p>';return}cartItems.innerHTML=cart.map((item,idx)=>'<div class="cart-item"><img src="'+item.img+'" alt="'+item.name+' product preview"><div><div class="ci-name">'+item.name+'</div><div class="ci-price">'+money(item.price)+'</div></div><div class="qty"><button type="button" aria-label="Decrease quantity of '+item.name+'" data-dec="'+idx+'">−</button><span aria-label="Quantity">'+item.qty+'</span><button type="button" aria-label="Increase quantity of '+item.name+'" data-inc="'+idx+'">+</button></div></div>').join('')}
   document.querySelectorAll('.add-cart').forEach(function(button){button.addEventListener('click',function(){var card=button.closest('.product-card'),variantId=variantFor(card,button);if(!variantId){console.error('Missing Shopify variant mapping',productKey(card),button.dataset.color,button.dataset.logo,button.dataset.size);return}var item={variantId:variantId,name:button.dataset.name+(button.dataset.color?' — '+button.dataset.color:'')+(button.dataset.logo?' — Logo: '+button.dataset.logo:'')+(button.dataset.size?' — Size: '+button.dataset.size:''),price:parseFloat(button.dataset.price),img:button.dataset.img,qty:1};var ex=cart.find(function(i){return i.variantId===item.variantId});if(ex)ex.qty++;else cart.push(item);updateCart();openCart()})});
-  cartLink.addEventListener('click',function(e){e.preventDefault();openCart()});cartClose.addEventListener('click',closeCart);cartOverlay.addEventListener('click',closeCart);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cartDrawer.classList.contains('open'))closeCart()});
+  cartLink.addEventListener('click',function(e){e.preventDefault();openCart()});cartClose.addEventListener('click',closeCart);cartOverlay.addEventListener('click',closeCart);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cartDrawer.classList.contains('open'))closeCart();if(e.key==='Tab'&&cartDrawer.classList.contains('open')){var focusable=cartDrawer.querySelectorAll('button:not([disabled]),a[href]:not([aria-disabled="true"])');if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
   cartItems.addEventListener('click',function(e){var inc=e.target.dataset.inc,dec=e.target.dataset.dec;if(inc!==undefined){cart[+inc].qty++;updateCart()}if(dec!==undefined){cart[+dec].qty--;if(cart[+dec].qty<=0)cart.splice(+dec,1);updateCart()}});
   checkoutBtn.addEventListener('click',function(e){if(!cart.length)e.preventDefault()});
   updateCart();
+
+  var cookieBanner=document.getElementById('cookieBanner'),cookieOkay=document.getElementById('cookieOkay'),cookieLearn=document.getElementById('cookieLearn');
+  var privacyChoice=false;
+  try{privacyChoice=localStorage.getItem('mood_privacy_notice')==='acknowledged'}catch(e){}
+  if(cookieBanner&&!privacyChoice){cookieBanner.classList.add('show')}
+  if(cookieOkay){cookieOkay.addEventListener('click',function(){try{localStorage.setItem('mood_privacy_notice','acknowledged')}catch(e){}cookieBanner.classList.remove('show')})}
+  if(cookieLearn){cookieLearn.addEventListener('click',function(){cookieBanner.classList.remove('show')})}
 
   function hook(formId,inputId,noteId,msg){var form=document.getElementById(formId);if(!form)return;form.addEventListener('submit',function(e){e.preventDefault();var input=document.getElementById(inputId);input.value='';document.getElementById(noteId).textContent=msg})}
   document.getElementById('yr').textContent=new Date().getFullYear();
