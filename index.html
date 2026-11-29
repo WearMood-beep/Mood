@@ -71,6 +71,9 @@ nav{height:74px;width:100%;display:flex;align-items:center;justify-content:space
 .hero-word .letter:hover{color:var(--blue);transform:translateY(-4px) skewX(-5deg);text-shadow:0 0 50px rgba(59,109,255,.45)}
 .hero-word .dotchar{color:var(--blue)}
 .tag{font-size:clamp(17px,2vw,22px);color:#d8d4cb;font-weight:600;max-width:460px}
+.hero-art-lockup{display:flex;flex-direction:column;align-items:flex-start;margin-top:30px;width:min(240px,58vw)}
+.hero-art-lockup img{width:100%;max-width:180px;height:auto;object-fit:contain}
+.hero-art-lockup strong{margin-top:12px;font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,2.1vw,26px);line-height:1;letter-spacing:.08em;font-weight:800;white-space:nowrap}
 .emailform{display:flex;margin-top:44px;max-width:440px;border-bottom:1px solid rgba(255,255,255,.3)}
 .emailform:focus-within{border-bottom-color:var(--blue)}
 .emailform input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);padding:14px 2px;font-size:15px}
@@ -430,6 +433,8 @@ body.cart-open{overflow:hidden}
   .brand .kj{display:none}
   .hero-l{min-width:0;padding:112px var(--page-gutter) 62px}
   .hero-word{font-size:clamp(76px,28vw,130px);margin-bottom:28px}
+  .hero-art-lockup{margin-top:24px;width:min(190px,52vw)}
+  .hero-art-lockup img{max-width:145px}
   .hero-r{min-width:0;min-height:45svh}
   .kanji-big{font-size:clamp(132px,46vw,220px)}
   .cards{grid-template-columns:1fr;gap:78px}
@@ -481,6 +486,10 @@ body.cart-open{overflow:hidden}
     <div class="kicker"><span class="micro num">001 — Drop 01</span><span class="rule"></span></div>
     <h1 class="hero-word"><span class="letter">m</span><span class="letter">o</span><span class="letter">o</span><span class="letter">d</span><span class="letter dotchar">.</span></h1>
     <p class="tag">Clothing for every mood. Made by teens, for teens.</p>
+    <div class="hero-art-lockup" aria-label="Wear Your Mood artwork">
+      <img src="assets/wear-your-mood-art.png" alt="White illustrated flaming floral panther artwork">
+      <strong>WEAR YOUR MOOD</strong>
+    </div>
   </div>
   <div class="hero-r" id="kanjiPanel"><span class="micro fig">Fig.01 — 気分 = mood</span><div class="kanji-big" id="kanjiBig"><span>気</span><span>分</span></div></div>
 </section>
@@ -497,15 +506,15 @@ body.cart-open{overflow:hidden}
 
       <article class="card product-card" data-product="OG">
         <div class="ph"><span class="figchip">Fig.02</span><span class="stock">In stock</span>
-          <img class="main" data-flip src="assets/og-front.png" data-front="assets/og-front.png" data-jaw-front="assets/og-front.png" data-mood-front="assets/og-mood-front.png" data-back="assets/og-back.png" alt="The OG hoodie">
+          <img class="main" data-flip src="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/e592e40d6ac24ce891400e1711a4f652_6430d4a7-4d56-4d43-b586-2594838930e5.png?v=1788841474" data-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/e592e40d6ac24ce891400e1711a4f652_6430d4a7-4d56-4d43-b586-2594838930e5.png?v=1788841474" data-jaw-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/e592e40d6ac24ce891400e1711a4f652_6430d4a7-4d56-4d43-b586-2594838930e5.png?v=1788841474" data-mood-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/5e23691d9de8484cb086c22a7b60babf.png?v=1795984505" data-back="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/36e6cc6ec6ae4a3d8c7c910770742ea8_e5db3c6a-6cfd-4b66-a52c-087542ec9852.png?v=1788841474" alt="The OG hoodie">
           <button class="rotate-key" type="button" aria-label="Spin The OG hoodie"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8"/></svg></button>
         </div>
         <div class="prow"><div><div class="pname">The OG</div><div class="psub">Distressed panel · customizable front logo</div></div><div class="price">$64.99</div></div>
         <div class="color-picker"><div class="color-title">Color: <span class="selected-color">Black</span></div><div class="color-buttons">
-          <button class="color-button active" type="button" data-color="Black" data-jaw-front="assets/og-front.png" data-mood-front="assets/og-mood-front.png" data-back="assets/og-back.png"><span class="color-dot"></span>Black</button>
-          <button class="color-button" type="button" data-color="Grey" data-jaw-front="assets/og-grey-front.png" data-mood-front="assets/og-mood-grey-front.png" data-back="assets/og-grey-back.png"><span class="color-dot"></span>Grey</button>
-          <button class="color-button" type="button" data-color="Coffee" data-jaw-front="assets/og-coffee-front.png" data-mood-front="assets/og-mood-coffee-front.png" data-back="assets/og-coffee-back.png"><span class="color-dot"></span>Coffee</button>
-          <button class="color-button" type="button" data-color="Maroon" data-jaw-front="assets/og-maroon-front.png" data-mood-front="assets/og-mood-maroon-front.png" data-back="assets/og-maroon-back.png"><span class="color-dot"></span>Maroon</button>
+          <button class="color-button active" type="button" data-color="Black" data-jaw-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/e592e40d6ac24ce891400e1711a4f652_6430d4a7-4d56-4d43-b586-2594838930e5.png?v=1788841474" data-mood-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/5e23691d9de8484cb086c22a7b60babf.png?v=1795984505" data-back="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/36e6cc6ec6ae4a3d8c7c910770742ea8_e5db3c6a-6cfd-4b66-a52c-087542ec9852.png?v=1788841474"><span class="color-dot"></span>Black</button>
+          <button class="color-button" type="button" data-color="Grey" data-jaw-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/3fb6e7708a6144afae6e341b26bfef29_3c89330c-70de-4b94-a7e8-8ff3d76b7e8c.png?v=1788841474" data-mood-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/f89ca16bf31b4113a52c7f298262670d.png?v=1795984505" data-back="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/fd2f9a32882f464882c88f1455f480c7_58293244-441d-4e8b-90ae-4e83a80b7191.png?v=1788841473"><span class="color-dot"></span>Grey</button>
+          <button class="color-button" type="button" data-color="Coffee" data-jaw-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/c5206865629341c29febcf0829e6577e_2d9e1a80-4e58-4a89-b277-fe943ddfbc33.png?v=1788841474" data-mood-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/19d0089ad7e04afab2c850f744f42d6e.png?v=1795984505" data-back="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/94d63fb42676425ea29c64b4b1bd520d_5cceaabd-7154-4b4e-bd05-caea57b6f538.png?v=1788841473"><span class="color-dot"></span>Coffee</button>
+          <button class="color-button" type="button" data-color="Maroon" data-jaw-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/1d529dfeddde49b69f329aa4f0a8e5e2_97a9464c-2ae4-474f-bd0f-c12ce0efd975.png?v=1788841474" data-mood-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/5da4ea56dff74f9dbf5cf7c6ab5f043d.png?v=1795984506" data-back="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/efd24a963adf451dbbdd76d6b4788f53_2132a15d-86df-48ed-8e78-f376dbc251fb.png?v=1788841473"><span class="color-dot"></span>Maroon</button>
         </div></div>
         <div class="logo-choice"><label for="ogLogo">Front Logo</label><select class="logo-select" id="ogLogo" data-logo-select><option value="Jaw" selected>Jaw</option><option value="Mood">Mood</option></select><div class="logo-note">Mood uses the former Traditional front image.</div></div>
         <div class="size-choice">
@@ -520,11 +529,11 @@ body.cart-open{overflow:hidden}
           <div class="size-note-small">All sizes refer to the size guides below.</div>
         </div>
         <details><summary>Description<span>+</span></summary><p>The one that started it all. The OG combines a relaxed, oversized silhouette with signature distressed detailing for a worn-in look that feels effortless from day one. Available in multiple colorways with your choice of Jaw or Mood front branding, it’s designed to be customized to your style while keeping the unmistakable Mood aesthetic.</p></details>
-        <button class="buy add-cart" type="button" data-name="The OG" data-price="64.99" data-img="assets/og-front.png" data-color="Black" data-logo="Jaw" data-size="M — Medium">Add to Cart</button>
+        <button class="buy add-cart" type="button" data-name="The OG" data-price="64.99" data-img="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/e592e40d6ac24ce891400e1711a4f652_6430d4a7-4d56-4d43-b586-2594838930e5.png?v=1788841474" data-color="Black" data-logo="Jaw" data-size="M — Medium">Add to Cart</button>
       </article>
 
       <article class="card product-card" data-product="Snooze">
-        <div class="ph"><span class="figchip">Fig.03</span><span class="stock">In stock</span><img class="main" data-flip src="assets/snooze-front.png" data-front="assets/snooze-front.png" data-jaw-front="assets/snooze-front.png" data-mood-front="assets/snooze-mood-front.png" data-back="assets/snooze-back.png" alt="Snooze Hoodie"><button class="rotate-key" type="button" aria-label="Spin Snooze hoodie"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8"/></svg></button></div>
+        <div class="ph"><span class="figchip">Fig.03</span><span class="stock">In stock</span><img class="main" data-flip src="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/918c7380f04c48c08d35773a724c8f91.png?v=1795984865" data-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/918c7380f04c48c08d35773a724c8f91.png?v=1795984865" data-jaw-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/918c7380f04c48c08d35773a724c8f91.png?v=1795984865" data-mood-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/3e0054a7e05043038ada0b9aa93ef3df.png?v=1795984645" data-back="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/d6881251864a4af69da36821dff1635c.png?v=1795984865" alt="Snooze Hoodie"><button class="rotate-key" type="button" aria-label="Spin Snooze hoodie"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8"/></svg></button></div>
         <div class="prow"><div><div class="pname">Snooze Hoodie</div><div class="psub">Sunfade oversized · front logo choice</div></div><div class="price">$64.99</div></div>
         <div class="swatches"><span class="sw sw-sunfade"></span><span class="swlabel">Sunfade Blue · S–2XL</span></div>
         <div class="logo-choice"><label for="snoozeLogo">Front Logo</label><select class="logo-select" id="snoozeLogo" data-logo-select><option value="Jaw" selected>Jaw</option><option value="Mood">Mood</option></select></div>
@@ -540,11 +549,11 @@ body.cart-open{overflow:hidden}
           <div class="size-note-small">All sizes refer to the size guides below.</div>
         </div>
         <details><summary>Description<span>+</span></summary><p>Made for slow mornings and laid-back days. The Snooze features an oversized silhouette and sun-faded finish that gives it a naturally lived-in feel. Comfortable, relaxed, and intentionally effortless, it captures that not-quite-awake energy while still looking put together. Choose between Jaw or Mood front branding to make it yours.</p></details>
-        <button class="buy add-cart" type="button" data-name="Snooze Hoodie" data-price="64.99" data-img="assets/snooze-front.png" data-color="Sunfade Blue" data-logo="Jaw" data-size="M — Medium">Add to Cart</button>
+        <button class="buy add-cart" type="button" data-name="Snooze Hoodie" data-price="64.99" data-img="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/918c7380f04c48c08d35773a724c8f91.png?v=1795984865" data-color="Jeans Blue" data-logo="Jaw" data-size="M — Medium">Add to Cart</button>
       </article>
 
       <article class="card product-card" data-product="Locked In">
-        <div class="ph"><span class="figchip">Fig.04</span><span class="stock">In stock</span><img class="main" data-flip src="assets/lockedin-front.png" data-front="assets/lockedin-front.png" data-jaw-front="assets/lockedin-front.png" data-mood-front="assets/lockedin-mood-front.png" data-back="assets/lockedin-back.png" alt="Locked In Hoodie"><button class="rotate-key" type="button" aria-label="Spin Locked In hoodie"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8"/></svg></button></div>
+        <div class="ph"><span class="figchip">Fig.04</span><span class="stock">In stock</span><img class="main" data-flip src="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/62e9ce70c3994d7b828541dccb028983.png?v=1795984325" data-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/62e9ce70c3994d7b828541dccb028983.png?v=1795984325" data-jaw-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/62e9ce70c3994d7b828541dccb028983.png?v=1795984325" data-mood-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/40251a0c60fd4ef3801845921a66aadb.png?v=1795985015" data-back="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/a922fb39f8954c3c95640a662348353b.png?v=1795984325" alt="Locked In Hoodie"><button class="rotate-key" type="button" aria-label="Spin Locked In hoodie"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8"/></svg></button></div>
         <div class="prow"><div><div class="pname">Locked In Hoodie</div><div class="psub">Washed heavyweight · front logo choice</div></div><div class="price">$64.99</div></div>
         <div class="swatches"><span class="sw sw-washed"></span><span class="swlabel">Washed Black · S–2XL</span></div>
         <div class="logo-choice"><label for="lockedLogo">Front Logo</label><select class="logo-select" id="lockedLogo" data-logo-select><option value="Jaw" selected>Jaw</option><option value="Mood">Mood</option></select></div>
@@ -560,7 +569,7 @@ body.cart-open{overflow:hidden}
           <div class="size-note-small">All sizes refer to the size guides below.</div>
         </div>
         <details><summary>Description<span>+</span></summary><p>Built for the moments when everything else fades into the background. The Locked In features a heavyweight feel, relaxed oversized silhouette, and washed finish for a premium, broken-in look. Whether you’re studying, creating, training, or chasing something bigger, this piece represents the mindset of being completely focused on what matters. Available with your choice of Jaw or Mood front branding.</p></details>
-        <button class="buy add-cart" type="button" data-name="Locked In Hoodie" data-price="64.99" data-img="assets/lockedin-front.png" data-color="Washed Black" data-logo="Jaw" data-size="M — Medium">Add to Cart</button>
+        <button class="buy add-cart" type="button" data-name="Locked In Hoodie" data-price="64.99" data-img="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/62e9ce70c3994d7b828541dccb028983.png?v=1795984325" data-color="Dark Gray" data-logo="Jaw" data-size="M — Medium">Add to Cart</button>
       </article>
 
 
@@ -569,11 +578,11 @@ body.cart-open{overflow:hidden}
           <span class="figchip">Fig.05</span>
           <span class="stock">In stock</span>
           <img class="main" data-flip
-               src="assets/outgoing-jaw-front.png"
-               data-front="assets/outgoing-jaw-front.png"
-               data-jaw-front="assets/outgoing-jaw-front.png"
-               data-mood-front="assets/outgoing-mood-front.png"
-               data-back="assets/outgoing-back.png"
+               src="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/3859b3efe84a4813be47e15e34dba4bf.png?v=1795984435"
+               data-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/3859b3efe84a4813be47e15e34dba4bf.png?v=1795984435"
+               data-jaw-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/3859b3efe84a4813be47e15e34dba4bf.png?v=1795984435"
+               data-mood-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/6b1983107b95454a8978fa662bfed7d5.png?v=1795984926"
+               data-back="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/619102418b954608b4d950109fd496e8.png?v=1795984435"
                alt="Outgoing Hoodie">
           <button class="rotate-key" type="button" aria-label="Spin Outgoing hoodie">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -624,10 +633,23 @@ body.cart-open{overflow:hidden}
         <button class="buy add-cart" type="button"
                 data-name="Outgoing"
                 data-price="64.99"
-                data-img="assets/outgoing-jaw-front.png"
-                data-color="Sand"
+                data-img="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/3859b3efe84a4813be47e15e34dba4bf.png?v=1795984435"
+                data-color="Gray Apricot"
                 data-logo="Jaw"
                 data-size="M — Medium">Add to Cart</button>
+      </article>
+
+      <article class="card product-card" data-product="Sweatpants">
+        <div class="ph">
+          <span class="figchip">Fig.06</span><span class="stock">In stock</span>
+          <img class="main" data-flip src="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/749d0357a98f4557a308ef492ff59ad6.png?v=1795984225" data-front="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/749d0357a98f4557a308ef492ff59ad6.png?v=1795984225" data-back="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/1728bcb645cb476cb6a5f9acca047b26.png?v=1795984226" alt="Mood vintage washed barrel leg sweatpants">
+          <button class="rotate-key" type="button" aria-label="Spin Mood sweatpants"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8"/></svg></button>
+        </div>
+        <div class="prow"><div><div class="pname">Mood Sweatpants</div><div class="psub">Vintage washed · heavyweight cotton · barrel leg</div></div><div class="price">$50.00</div></div>
+        <div class="swatches"><span class="sw" style="background:#111"></span><span class="swlabel">Black · S–2XL</span></div>
+        <div class="size-choice"><label>Size</label><select class="size-select" data-size-select><option value="S — Small">S — Small</option><option value="M — Medium" selected>M — Medium</option><option value="L — Large">L — Large</option><option value="XL — Extra Large">XL — Extra Large</option><option value="2XL — Extra Extra Large">2XL — Extra Extra Large</option></select><div class="size-note-small">Available in every Shopify size.</div></div>
+        <details><summary>Description<span>+</span></summary><p>Heavyweight 100% cotton sweatpants with a vintage wash, elastic drawstring waist, functional pockets, and a relaxed barrel-leg fit. Built to pair with every Mood hoodie.</p></details>
+        <button class="buy add-cart" type="button" data-name="Mood Sweatpants" data-price="50.00" data-img="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/749d0357a98f4557a308ef492ff59ad6.png?v=1795984225" data-color="Black" data-logo="" data-size="M — Medium">Add to Cart</button>
       </article>
 
 
@@ -637,7 +659,7 @@ body.cart-open{overflow:hidden}
 
 <section id="about" class="mani"><div class="wm">気分</div><div class="wrap sect" data-reveal><span class="micro num">003 — Manifesto</span><p class="big">Mood is more than what you wear—it’s how you show up. Founded by two 14-year-old friends, we created Mood to make clothing that reflects how you actually feel: Outgoing, Lazy, or Locked-In. Every hoodie represents a different mindset, giving you something to wear for whatever version of yourself shows up that day. No boardroom. No corporate playbook. Just two friends creating the clothes we wanted to wear ourselves. Your day. Your energy. Your mood. <span class="hl">Wear it.</span></p></div></section>
 
-<section id="drop"><div class="wrap sect" data-reveal><div class="dropgrid"><div><span class="micro num">004 — First Drop</span><h2 class="drop-title">Drop 01</h2><p class="drop-copy">Our debut pieces — designed by us, photographed by us, worn by us first. The shop is open.</p><div class="live"><span class="dot"></span><span class="micro live-copy">Live now — shop open</span></div></div><div class="photo-frame"><img id="dropRotator" src="assets/og-front.png" alt="Mood hoodie rotating product image"></div></div></div></section>
+<section id="drop"><div class="wrap sect" data-reveal><div class="dropgrid"><div><span class="micro num">004 — First Drop</span><h2 class="drop-title">Drop 01</h2><p class="drop-copy">Our debut pieces — designed by us, photographed by us, worn by us first. The shop is open.</p><div class="live"><span class="dot"></span><span class="micro live-copy">Live now — shop open</span></div></div><div class="photo-frame"><img id="dropRotator" src="https://cdn.shopify.com/s/files/1/0840/4153/1645/files/e592e40d6ac24ce891400e1711a4f652_6430d4a7-4d56-4d43-b586-2594838930e5.png?v=1788841474" alt="Mood clothing rotating product image"></div></div></div></section>
 
 
 
@@ -850,10 +872,10 @@ body.cart-open{overflow:hidden}
   });
 
   var dropRotator=document.getElementById('dropRotator');
-  if(dropRotator&&!reduceMotion){var imgs=['assets/og-front.png','assets/og-mood-front.png','assets/og-grey-front.png','assets/og-mood-grey-front.png','assets/og-coffee-front.png','assets/og-mood-coffee-front.png','assets/og-maroon-front.png','assets/og-mood-maroon-front.png','assets/snooze-front.png','assets/snooze-mood-front.png','assets/snooze-back.png','assets/lockedin-front.png','assets/lockedin-mood-front.png','assets/lockedin-back.png','assets/outgoing-jaw-front.png','assets/outgoing-mood-front.png','assets/outgoing-back.png'];var di=0;setInterval(function(){di=(di+1)%imgs.length;dropRotator.classList.add('out');setTimeout(function(){dropRotator.src=imgs[di];dropRotator.classList.remove('out')},280)},1800)}
+  if(dropRotator&&!reduceMotion){var imgs=['https://cdn.shopify.com/s/files/1/0840/4153/1645/files/e592e40d6ac24ce891400e1711a4f652_6430d4a7-4d56-4d43-b586-2594838930e5.png?v=1788841474','https://cdn.shopify.com/s/files/1/0840/4153/1645/files/5e23691d9de8484cb086c22a7b60babf.png?v=1795984505','https://cdn.shopify.com/s/files/1/0840/4153/1645/files/918c7380f04c48c08d35773a724c8f91.png?v=1795984865','https://cdn.shopify.com/s/files/1/0840/4153/1645/files/3e0054a7e05043038ada0b9aa93ef3df.png?v=1795984645','https://cdn.shopify.com/s/files/1/0840/4153/1645/files/62e9ce70c3994d7b828541dccb028983.png?v=1795984325','https://cdn.shopify.com/s/files/1/0840/4153/1645/files/40251a0c60fd4ef3801845921a66aadb.png?v=1795985015','https://cdn.shopify.com/s/files/1/0840/4153/1645/files/3859b3efe84a4813be47e15e34dba4bf.png?v=1795984435','https://cdn.shopify.com/s/files/1/0840/4153/1645/files/6b1983107b95454a8978fa662bfed7d5.png?v=1795984926','https://cdn.shopify.com/s/files/1/0840/4153/1645/files/749d0357a98f4557a308ef492ff59ad6.png?v=1795984225'];var di=0;setInterval(function(){di=(di+1)%imgs.length;dropRotator.classList.add('out');setTimeout(function(){dropRotator.src=imgs[di];dropRotator.classList.remove('out')},280)},1800)}
 
   var SHOPIFY_STORE='fgjs7m-1s.myshopify.com';
-  var SHOPIFY_VARIANTS={"OG":{"Black":{"Jaw":{"S":"71261557948669","M":"71261557981437","L":"71261558014205","XL":"71261558046973","2XL":"71261558079741"},"Mood":{"S":"71259609923837","M":"71259609956605","L":"71259609989373","XL":"71259610022141","2XL":"71259610054909"}},"Grey":{"Jaw":{"S":"71261557784829","M":"71261557817597","L":"71261557850365","XL":"71261557883133","2XL":"71261557915901"},"Mood":{"S":"71259609759997","M":"71259609792765","L":"71259609825533","XL":"71259609858301","2XL":"71259609891069"}},"Coffee":{"Jaw":{"S":"71261558112509","M":"71261558145277","L":"71261558178045","XL":"71261558210813","2XL":"71261558243581"},"Mood":{"S":"71259610087677","M":"71259610120445","L":"71259610153213","XL":"71259610185981","2XL":"71259610218749"}},"Maroon":{"Jaw":{"S":"71261557620989","M":"71261557653757","L":"71261557686525","XL":"71261557719293","2XL":"71261557752061"},"Mood":{"S":"71259609596157","M":"71259609628925","L":"71259609661693","XL":"71259609694461","2XL":"71259609727229"}}},"Snooze":{"Jaw":{"S":"71259220639997","M":"71259220672765","L":"71259220705533","XL":"71259220738301","2XL":"71259220771069"},"Mood":{"S":"71259223556349","M":"71259223589117","L":"71259223621885","XL":"71259223654653","2XL":"71259223687421"}},"Locked-In":{"Jaw":{"S":"71259610349821","M":"71259610382589","L":"71259610415357","XL":"71259610448125","2XL":"71259610480893"},"Mood":{"S":"71259610611965","M":"71259610644733","L":"71259610677501","XL":"71259610710269","2XL":"71259610743037"}},"Outgoing":{"Gray Apricot":{"Jaw":{"S":"71259618509053","M":"71259618541821","L":"71259618574589","XL":"71259618607357","2XL":"71259618640125"},"Mood":{"S":"71259615658237","M":"71259615691005","L":"71259615723773","XL":"71259615756541","2XL":"71259615789309"}}}};
+  var SHOPIFY_VARIANTS={"OG":{"Black":{"Jaw":{"S":"71261557948669","M":"71261557981437","L":"71261558014205","XL":"71261558046973","2XL":"71261558079741"},"Mood":{"S":"71259609923837","M":"71259609956605","L":"71259609989373","XL":"71259610022141","2XL":"71259610054909"}},"Grey":{"Jaw":{"S":"71261557784829","M":"71261557817597","L":"71261557850365","XL":"71261557883133","2XL":"71261557915901"},"Mood":{"S":"71259609759997","M":"71259609792765","L":"71259609825533","XL":"71259609858301","2XL":"71259609891069"}},"Coffee":{"Jaw":{"S":"71261558112509","M":"71261558145277","L":"71261558178045","XL":"71261558210813","2XL":"71261558243581"},"Mood":{"S":"71259610087677","M":"71259610120445","L":"71259610153213","XL":"71259610185981","2XL":"71259610218749"}},"Maroon":{"Jaw":{"S":"71261557620989","M":"71261557653757","L":"71261557686525","XL":"71261557719293","2XL":"71261557752061"},"Mood":{"S":"71259609596157","M":"71259609628925","L":"71259609661693","XL":"71259609694461","2XL":"71259609727229"}}},"Snooze":{"Jaw":{"S":"71259220639997","M":"71259220672765","L":"71259220705533","XL":"71259220738301","2XL":"71259220771069"},"Mood":{"S":"71259223556349","M":"71259223589117","L":"71259223621885","XL":"71259223654653","2XL":"71259223687421"}},"Locked-In":{"Jaw":{"S":"71259610349821","M":"71259610382589","L":"71259610415357","XL":"71259610448125","2XL":"71259610480893"},"Mood":{"S":"71259610611965","M":"71259610644733","L":"71259610677501","XL":"71259610710269","2XL":"71259610743037"}},"Outgoing":{"Gray Apricot":{"Jaw":{"S":"71259618509053","M":"71259618541821","L":"71259618574589","XL":"71259618607357","2XL":"71259618640125"},"Mood":{"S":"71259615658237","M":"71259615691005","L":"71259615723773","XL":"71259615756541","2XL":"71259615789309"}}},"Sweatpants":{"S":"72114375131389","M":"72114375164157","L":"72114375196925","XL":"72114375229693","2XL":"72114375262461"}};
   var cart=[],cartLink=document.getElementById('cartLink'),cartCount=document.getElementById('cartCount'),cartDrawer=document.getElementById('cartDrawer'),cartClose=document.getElementById('cartClose'),cartOverlay=document.getElementById('cartOverlay'),cartItems=document.getElementById('cartItems'),cartTotal=document.getElementById('cartTotal'),checkoutBtn=document.getElementById('checkoutBtn');
   function sizeKey(size){return (size||'').split(' ')[0]}
   function productKey(card){var key=card.dataset.product;if(key==='Locked In')return 'Locked-In';return key}
@@ -861,6 +883,7 @@ body.cart-open{overflow:hidden}
     var product=productKey(card),logo=button.dataset.logo,size=sizeKey(button.dataset.size),node=SHOPIFY_VARIANTS[product];
     if(product==='OG')node=node&&node[button.dataset.color];
     if(product==='Outgoing')node=node&&node['Gray Apricot'];
+    if(product==='Sweatpants')return node&&node[size];
     return node&&node[logo]&&node[logo][size];
   }
   function checkoutUrl(){return 'https://'+SHOPIFY_STORE+'/cart/'+cart.map(function(item){return item.variantId+':'+item.qty}).join(',')}
