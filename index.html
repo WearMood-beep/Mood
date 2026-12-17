@@ -52,6 +52,8 @@ nav{height:74px;width:100%;display:flex;align-items:center;justify-content:space
 .brand-word{font-family:'Space Grotesk',sans-serif;font-size:30px;line-height:1;font-weight:800;letter-spacing:-.06em;color:var(--ink)}
 .kj{font-family:'Noto Sans JP',sans-serif;color:var(--blue2);font-weight:800}
 .brand .kj{font-size:15px;transition:.16s}
+.ownership-credit{display:flex;flex-direction:column;gap:2px;margin-left:18px;color:var(--mut);font-size:11px;line-height:1.25;letter-spacing:.025em;font-weight:700;white-space:nowrap}
+.ownership-credit span:first-child{color:#d8d4cb}
 .navlinks{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:24px}
 .navlinks a:not(.cartlink){font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-decoration:none;font-weight:900;white-space:nowrap;transition:.2s}
 .navlinks a:not(.cartlink):hover{color:var(--ink)}
@@ -59,15 +61,14 @@ nav{height:74px;width:100%;display:flex;align-items:center;justify-content:space
 .cartlink:hover{color:var(--ink);transform:translateY(-1px)}
 .cartbadge{position:absolute;top:-9px;right:-10px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--blue);color:var(--ink);font-size:10px;line-height:16px;text-align:center;font-weight:900;transform:scale(0);transition:.2s}
 .cartbadge.on{transform:scale(1)}
-@media(max-width:700px){.navlinks{gap:14px}.navlinks a[href="#about"],.navlinks a[href="#size-guide"]{display:none}.brand-word{font-size:26px}}
+@media(max-width:700px){nav{height:82px}.navlinks{gap:12px}.navlinks a[href="#about"],.navlinks a[href="#size-guide"]{display:none}.brand{gap:7px}.brand-word{font-size:24px}.brand .kj{font-size:12px}.ownership-credit{margin-left:10px;font-size:9px;line-height:1.2;letter-spacing:0;white-space:normal;max-width:170px}}
+@media(max-width:470px){.navlinks a[href="#collection"]{display:none}.ownership-credit{max-width:155px;font-size:8px}}
 
 /* hero */
 .hero{min-height:100vh;display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .hero-l{flex:1 1 480px;min-width:320px;display:flex;flex-direction:column;justify-content:center;padding:120px 30px 70px;max-width:760px;margin-left:max(0px,calc((100vw - 1320px)/2))}
 .kicker{display:flex;align-items:center;gap:14px;margin-bottom:30px}
 .kicker .rule{height:1px;max-width:120px;flex:1;background:rgba(255,255,255,.14)}
-.founders-credit{margin:-10px 0 24px;font-size:14px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:800}
-.founders-credit span{color:var(--blue2)}
 .hero-word{font-family:'Space Grotesk',sans-serif;font-weight:800;letter-spacing:-.055em;font-size:clamp(88px,15.5vw,210px);line-height:.84;text-transform:none;display:flex;align-items:flex-end;margin:0 0 24px}
 .hero-word .letter{color:var(--ink);display:inline-block;transition:color .18s ease,transform .18s ease,text-shadow .18s ease}
 .hero-word .letter:hover{color:var(--blue);transform:translateY(-4px) skewX(-5deg);text-shadow:0 0 50px rgba(59,109,255,.45)}
@@ -471,6 +472,10 @@ body.cart-open{overflow:hidden}
   <div class="wrap">
     <nav aria-label="Primary navigation">
       <a href="#top" class="brand"><span class="brand-word">mood.</span><span class="kj" id="navKj">気分</span></a>
+      <div class="ownership-credit" aria-label="Company ownership">
+        <span>Founded and owned by Owen Manthripragada</span>
+        <span>Co-founded and co-owned by Thomas Wang</span>
+      </div>
       <div class="navlinks">
         <a href="#collection">Collection</a>
         <a href="#about">About</a>
@@ -488,7 +493,6 @@ body.cart-open{overflow:hidden}
 <section class="hero" id="top">
   <div class="hero-l">
     <div class="kicker"><span class="micro num">001 — Drop 01</span><span class="rule"></span></div>
-    <p class="founders-credit"><span>Founders —</span> Owen Manthripragada + Thomas Wang</p>
     <h1 class="hero-word"><span class="letter">m</span><span class="letter">o</span><span class="letter">o</span><span class="letter">d</span><span class="letter dotchar">.</span></h1>
     <p class="tag">Clothing for every mood. Made by teens, for teens.</p>
     <div class="hero-art-lockup" aria-label="Wear Your Mood artwork">
